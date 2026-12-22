@@ -1,42 +1,36 @@
-# 视觉开源仓库周榜（2026-12-22）
+# 视觉开源仓库周报（2026-12-22）
 
-> 口径：本周 GitHub Trending 周榜（总榜 / Python / TypeScript / C++ 榜）中命中视觉方向的仓库；"易复现"另补本周活跃、开箱可跑通的主流视觉库。星标为 GitHub API 实时值。
+## 目录
 
-## 一、按热点排序
+- [🔥 本周热点仓库](#-本周热点仓库)
+- [🧪 易复现仓库](#-易复现仓库)
+- [📈 本周趋势点评](#-本周趋势点评)
 
-### 1. [commaai/openpilot](https://github.com/commaai/openpilot) — 用摄像头喂出驾驶策略
-**一句话摘要**：前视摄像头 + IMU/GPS/CAN 输入视觉模型，直接预测本车路径、车道线与前车，再由规划器换算转向与油门，325+ 车型可装（66,498 star，本周 Python 榜 +2,104）。
+## 🔥 本周热点仓库
 
-- **技术原理**：单张相机帧经 CNN 输出路径、车道线、道路边缘与前车等预测量，规划器据此算横向/纵向控制，跳过"检测→跟踪→规划"的传统分层；控制端由 C 语言 safety 层与 panda 接口在硬件层限幅校验，遵循 ISO 26262 思路；软件在环（每 commit）与硬件在环（设备回放真实路段）双重验证。
-- **硬件平台**：官方设备 comma four / comma 3X / chestnut，自带摄像头、IMU 与 CAN 接口，可直接串联原车线束；也可在自备硬件上部署。
-- **最终效果**：325+ 车型即插即用获得车道保持与自适应巡航；代码、模型与数据闭环全部 MIT 开源，但官方标注为研究用途 alpha 软件。
+### 1. [commaai/openpilot](https://github.com/commaai/openpilot)
+相机帧经 CNN 直接预测本车路径、车道线与前车，再由规划器换算横向/纵向控制（跳过检测→跟踪→规划的分层），运行在自带摄像头与 CAN 接口的 comma four / 3X 车机上，已在 325+ 车型实现车道保持与自适应巡航（66,498 star，本周 Python 榜 +2,104）。
 
-### 2. [immich-app/immich](https://github.com/immich-app/immich) — 自建照片库里的视觉流水线
-**一句话摘要**：一条 Docker Compose 起全套服务，照片入库即跑人脸检测/聚类与 CLIP 语义检索，把目标检测真正塞进了日常应用（123,527 star，本周 TypeScript 榜 +2,024）。
+### 2. [immich-app/immich](https://github.com/immich-app/immich)
+独立 ML 容器对入库照片跑人脸检测、人脸 embedding 聚类与 CLIP embedding，写入 PostgreSQL 向量索引支撑"按人脸/物体/自然语言"三路检索，部署在任意 x86 主机或 NAS 的 Docker 上（CPU 可跑，也可挂 NVIDIA/ROCm），十万级相册可秒级搜到目标图（123,527 star，本周 TypeScript 榜 +2,024）。
 
-- **技术原理**：独立的 machine-learning 容器对每个上传资产跑人脸检测、人脸 embedding 聚类成人物，并生成 CLIP embedding 写入 PostgreSQL 向量索引，从而支持"按物体/人脸/自然语言描述"三路检索；对象标签、EXIF、地图检索并行。
-- **硬件平台**：任意 x86 主机 / NAS / 小主机，Docker + PostgreSQL + Redis；ML 容器默认纯 CPU 可跑，也可挂 NVIDIA GPU（CUDA）或 AMD（ROCm）加速批量入库。
-- **最终效果**：十万级照片库可按人脸、物体、自然语言秒级检索，手机端自动备份、人脸聚类与"往年今日"回忆；AGPLv3 自托管。
+### 3. [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
+单个 Python 包统一封装训练/验证/推理/导出，一套 YOLO26 权重覆盖检测、实例与语义分割、姿态、分类、OBB、深度七类任务，官方基准横跨 8 核 CPU（ONNX Runtime FP32）与 RTX PRO 6000（TensorRT FP16）并给出逐型号 mAP 与双端延迟，`pip install` 后数行代码即可完成训练到 ONNX/TensorRT/OpenVINO 导出。
 
-## 二、按易复现排序
+## 🧪 易复现仓库
 
-### 1. [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) — 一行命令跑通检测到部署
-**一句话摘要**：`pip install ultralytics` 后两三行代码完成检测/分割/姿态/分类/深度推理，并直接导出 ONNX、TensorRT、OpenVINO 等部署格式（YOLO26 系列）。
+### 1. [QiuJueqin/fast-openISP](https://github.com/QiuJueqin/fast-openISP)
+用 numpy 矩阵运算重写 openISP 的完整 ISP 链路（DPC 坏点校正、BLC 黑电平、AWB、CFA 去马赛克、CCM、伽马、NLM 非局部均值降噪、双边滤波、锐化、色彩/亮度对比度控制共 17 个模块），只依赖 numpy 与 opencv/scikit-image 做 IO，在 Ryzen 7 1700 上把 1080p Bayer 端到端处理从 2894 s 压到 7.82 s（NLM 单模块 1600 s→5.37 s），克隆后 `python demo.py` 即出整条流水线结果（MIT）。
 
-- **技术原理**：一个 Python 包统一封装数据加载、训练、验证、推理与导出；同一套模型权重覆盖 detect / segment / semantic / depth / classify / pose / obb 七类任务，导出链路为 PyTorch → ONNX → 各硬件图编译。
-- **硬件平台**：CPU（官方基准用 8 核 EPYC 9655 + ONNX Runtime FP32 计时）、NVIDIA GPU（RTX PRO 6000 + TensorRT FP16）、Intel OpenVINO、以及 CoreML/TFLite 等边缘后端，官方表格直接给出 CPU/GPU 双延迟。
-- **最终效果**：选型不用自己压测——README 里每个型号都并列 mAP、参数量、FLOPs、CPU 延迟、GPU 延迟；训练、验证、导出各一条命令，CPU 机器也能跑通全流程。
+### 2. [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime)
+图优化、算子融合与硬件后端插件化的推理引擎，同一个 `.onnx` 文件切换 Execution Provider 即可在 x86/ARM CPU、CUDA/TensorRT、OpenVINO、DirectML、CoreML、WebGPU 以及高通 NPU（独立 QNN Plugin EP 仓库）上执行，`pip install onnxruntime(-gpu)` 加一个 `InferenceSession` 就能把 PyTorch 导出的分割/检测模型跑起来，是视觉模型跨硬件部署的最短路径。
 
-### 2. [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) — 一个 .onnx 跑遍所有硬件
-**一句话摘要**：把任意框架导出的 ONNX 图落到 CPU/GPU/NPU 上执行，换 Execution Provider 即换硬件，是视觉模型部署的事实标准（本周 C++ 周榜在列）。
+### 3. [Tencent/ncnn](https://github.com/Tencent/ncnn)
+手写 ARM NEON/SIMD 算子并提供 Vulkan GPU 后端、不依赖任何第三方库的移动端推理框架，配套模型转换工具把 ONNX/PyTorch 模型转成 `.param`+`.bin`，CMake 一条命令编出 Android/iOS/ARM/RISC-V 的静态库与预编译包，24,182 star 且本月仍有提交，适合把检测/分割模型落到手机与嵌入式板卡。
 
-- **技术原理**：图优化 + 算子融合 + 硬件后端插件化，同一模型文件通过不同 Execution Provider 走 CUDA/TensorRT、OpenVINO、DirectML、QNN 等路径；附带训练加速，PyTorch 脚本加一行即可接入多机 NVIDIA GPU。
-- **硬件平台**：x86 / ARM CPU、NVIDIA CUDA/TensorRT、Intel OpenVINO、Windows DirectML、Apple CoreML、浏览器 WebGPU，高通 NPU 走独立的 QNN Plugin EP 仓库。
-- **最终效果**：PyTorch/TensorFlow/scikit-learn 模型几乎零改代码即可上目标硬件，Windows/Linux/macOS/移动端/浏览器一套 API；配合 YOLO 导出即可完成"训练→部署"闭环。
+## 📈 本周趋势点评
 
-## 本周趋势点评
-
-本周视觉方向没有出现新的现象级研究仓库，热度集中在下游落地：openpilot 代表"感知→控制"的闭环，immich 代表把检测、人脸、CLIP 塞进普通人的相册。与此同时，"易复现"的赢家仍是 YOLO + ONNX Runtime 这套组合——模型侧一行训练、部署侧一个 provider，说明视觉工程的竞争点已从刷指标转向"能不能在别人的机器上跑起来"。
+本周视觉开源的增量主要来自"把图像链路做扎实"：ISP 全链路被 numpy 重写到秒级、移动端推理框架保持周更，说明工程优化比新模型更能吸引关注。落地形态也在分化——车端追求感知到控制的闭环，相册与手机端追求把检测、人脸、CLIP 压进既有硬件。对选型而言，"能否一条命令跑通、能否在目标芯片上导出"已经比刷指标更重要。
 
 ---
 
