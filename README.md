@@ -1,5 +1,7 @@
 # 视觉开源仓库周报（2026-12-22）
 
+> 选题口径：优先匹配 ISP/3A、降噪、HDR、低照度、色彩还原、传感融合、算法芯片协同、激光雷达点云、标定、FPGA 视觉、2D 定位分割测量、工业视觉、目标检测跟踪、Jetson/TensorRT 部署等企业招聘赛道，已排除纯大模型对话项目。星标取 GitHub API 实时值。
+
 ## 目录
 
 - [🔥 本周热点仓库](#-本周热点仓库)
@@ -9,28 +11,28 @@
 ## 🔥 本周热点仓库
 
 ### 1. [commaai/openpilot](https://github.com/commaai/openpilot)
-相机帧经 CNN 直接预测本车路径、车道线与前车，再由规划器换算横向/纵向控制（跳过检测→跟踪→规划的分层），运行在自带摄像头与 CAN 接口的 comma four / 3X 车机上，已在 325+ 车型实现车道保持与自适应巡航（66,498 star，本周 Python 榜 +2,104）。
+相机帧经 CNN 直接输出本车路径、车道线与前车预测，再由规划器换算横向/纵向控制，同时把 IMU、GPS 与 CAN 车速/转角做时间同步融合，运行在自带摄像头与 CAN 接口的 comma four / 3X 车机上，已在 325+ 车型实现车道保持与自适应巡航（66,498 star，本周 Python 榜 +2,104），对口视觉感知、传感融合与车端部署。
 
-### 2. [immich-app/immich](https://github.com/immich-app/immich)
-独立 ML 容器对入库照片跑人脸检测、人脸 embedding 聚类与 CLIP embedding，写入 PostgreSQL 向量索引支撑"按人脸/物体/自然语言"三路检索，部署在任意 x86 主机或 NAS 的 Docker 上（CPU 可跑，也可挂 NVIDIA/ROCm），十万级相册可秒级搜到目标图（123,527 star，本周 TypeScript 榜 +2,024）。
+### 2. [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
+单个 Python 包统一封装训练/验证/推理/导出，一套 YOLO 权重覆盖检测、实例与语义分割、姿态、OBB、分类、深度并支持视频目标跟踪，官方基准同时给出 8 核 CPU（ONNX Runtime FP32）与 RTX PRO 6000（TensorRT FP16）延迟，可一键导出 ONNX/TensorRT/OpenVINO 落到 Jetson 等边缘设备（36,077 star），对口目标检测跟踪、2D 分割测量与 TensorRT 部署。
 
-### 3. [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
-单个 Python 包统一封装训练/验证/推理/导出，一套 YOLO26 权重覆盖检测、实例与语义分割、姿态、分类、OBB、深度七类任务，官方基准横跨 8 核 CPU（ONNX Runtime FP32）与 RTX PRO 6000（TensorRT FP16）并给出逐型号 mAP 与双端延迟，`pip install` 后数行代码即可完成训练到 ONNX/TensorRT/OpenVINO 导出。
+### 3. [dusty-nv/jetson-inference](https://github.com/dusty-nv/jetson-inference)
+在 NVIDIA Jetson 上用 TensorRT 跑检测/分割/姿态与多路摄像头流处理的原生 C++ 工具链，把 `detectNet`、`segNet`、`poseNet` 等视觉原语封装成即用接口，配套 Hello AI World 教程、预训练模型与 Docker 镜像，开机即可把模型跑到 Orin/Xavier 的 GPU 上（9,039 star，MIT），对口 Jetson/TensorRT 部署与算法芯片协同。
 
 ## 🧪 易复现仓库
 
 ### 1. [QiuJueqin/fast-openISP](https://github.com/QiuJueqin/fast-openISP)
-用 numpy 矩阵运算重写 openISP 的完整 ISP 链路（DPC 坏点校正、BLC 黑电平、AWB、CFA 去马赛克、CCM、伽马、NLM 非局部均值降噪、双边滤波、锐化、色彩/亮度对比度控制共 17 个模块），只依赖 numpy 与 opencv/scikit-image 做 IO，在 Ryzen 7 1700 上把 1080p Bayer 端到端处理从 2894 s 压到 7.82 s（NLM 单模块 1600 s→5.37 s），克隆后 `python demo.py` 即出整条流水线结果（MIT）。
+用 numpy 矩阵运算重写 openISP 的 17 个 ISP 模块（坏点校正、黑电平、AWB、去马赛克、CCM 色彩还原、伽马、NLM 非局部均值降噪、双边滤波、锐化、色相/亮度对比度控制），只依赖 numpy 与 opencv/scikit-image 做 IO，克隆后 `python demo.py` 即出整条流水线结果，1080p Bayer 端到端从 2894 s 压到 7.82 s（NLM 单模块 1600 s→5.37 s，Ryzen 7 1700 / MIT），对口 ISP/3A、降噪与色彩还原。
 
-### 2. [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime)
-图优化、算子融合与硬件后端插件化的推理引擎，同一个 `.onnx` 文件切换 Execution Provider 即可在 x86/ARM CPU、CUDA/TensorRT、OpenVINO、DirectML、CoreML、WebGPU 以及高通 NPU（独立 QNN Plugin EP 仓库）上执行，`pip install onnxruntime(-gpu)` 加一个 `InferenceSession` 就能把 PyTorch 导出的分割/检测模型跑起来，是视觉模型跨硬件部署的最短路径。
+### 2. [open-edge-platform/anomalib](https://github.com/open-edge-platform/anomalib)
+面向工业质检的异常检测库，内置 PatchCore、PaDiM、EfficientAd 等无监督算法，训练完成可直接导出 ONNX/OpenVINO 做 CPU 或边缘推理，`pip install anomalib` 后在 MVTec AD 这类单类正常样本上即可训出异常定位热图（6,486 star，Apache-2.0，本月仍在提交），对口工业视觉、异常识别与边缘部署。
 
-### 3. [Tencent/ncnn](https://github.com/Tencent/ncnn)
-手写 ARM NEON/SIMD 算子并提供 Vulkan GPU 后端、不依赖任何第三方库的移动端推理框架，配套模型转换工具把 ONNX/PyTorch 模型转成 `.param`+`.bin`，CMake 一条命令编出 Android/iOS/ARM/RISC-V 的静态库与预编译包，24,182 star 且本月仍有提交，适合把检测/分割模型落到手机与嵌入式板卡。
+### 3. [Li-Chongyi/Zero-DCE](https://github.com/Li-Chongyi/Zero-DCE)
+零参考低照度增强：不依赖成对的低照度/正常光数据，用小 CNN 估计逐像素高阶光照曲线（DCE-Net 约 8 万参数）完成提亮与色彩恢复，PyTorch 下 `python lowlight_test.py` 直接跑 LIME/MEF/NPE 样张，单卡乃至 CPU 均可推理（1,101 star，仅限非商用），对口低照度、动态范围与实时前处理。
 
 ## 📈 本周趋势点评
 
-本周视觉开源的增量主要来自"把图像链路做扎实"：ISP 全链路被 numpy 重写到秒级、移动端推理框架保持周更，说明工程优化比新模型更能吸引关注。落地形态也在分化——车端追求感知到控制的闭环，相册与手机端追求把检测、人脸、CLIP 压进既有硬件。对选型而言，"能否一条命令跑通、能否在目标芯片上导出"已经比刷指标更重要。
+本周视觉开源的热度集中在"能直接进产线"的方向：车端感知与传感融合、工业异常检测、Jetson 端 TensorRT 部署占据榜单，而纯刷点类算法项目的关注度明显退潮。另一个信号是前后处理链路重新被重视——ISP 全链路 numpy 化、零参考低照度增强这类"上模型之前"的模块，正成为 ISP/3A、降噪、色彩还原等招聘考点的实战入口。HDR、激光雷达点云、标定与 FPGA 视觉本周未出现高热度新仓库，仍以 OpenCV、PCL、Kalibr 等成熟工具链为主。
 
 ---
 
