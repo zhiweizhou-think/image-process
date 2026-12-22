@@ -4,16 +4,17 @@
 
 ## 目录
 
-- [🔥 本周热点仓库](#-本周热点仓库)
-  - [1. commaai/openpilot — 视觉感知 + 传感融合](#1-commaaiopenpilot)
-  - [2. ultralytics/ultralytics — 检测/分割/跟踪 + TensorRT](#2-ultralyticsultralytics)
-  - [3. dusty-nv/jetson-inference — Jetson 端 TensorRT 部署](#3-dusty-nvjetson-inference)
-- [🧪 易复现仓库](#-易复现仓库)
-  - [1. fast-openISP — ISP/3A 全链路](#1-qiujueqinfast-openisp)
-  - [2. anomalib — 工业异常检测](#2-open-edge-platformanomalib)
-  - [3. Zero-DCE — 低照度增强](#3-li-chongyizero-dce)
-- [📈 本周趋势点评](#-本周趋势点评)
-- [附录：综合周榜（2026-12-22，8 条）](#github-本周热点开源仓库2026-12-22-更新)
+- [视觉开源仓库周报（2026-12-22）](#视觉开源仓库周报2026-12-22)
+  - [🔥 本周热点仓库](#-本周热点仓库)
+    - [1. commaai/openpilot — 视觉感知 + 传感融合](#1-commaaiopenpilot)
+    - [2. ultralytics/ultralytics — 检测/分割/跟踪 + TensorRT](#2-ultralyticsultralytics)
+    - [3. dusty-nv/jetson-inference — Jetson 端 TensorRT 部署](#3-dusty-nvjetson-inference)
+  - [🧪 易复现仓库](#-易复现仓库)
+    - [1. fast-openISP — ISP/3A 全链路](#1-qiujueqinfast-openisp)
+    - [2. anomalib — 工业异常检测](#2-open-edge-platformanomalib)
+    - [3. Zero-DCE — 低照度增强](#3-li-chongyizero-dce)
+  - [📈 本周趋势点评](#-本周趋势点评)
+- [GitHub 本周热点开源仓库（2026-12-22 更新）](#github-本周热点开源仓库2026-12-22-更新)
   - [1. Ray-lea/Argus — Rust 重写的 Windows 任务管理器](#1-ray-leaargus--rust-重写的-windows-任务管理器)
   - [2. BitterSecurity/Decepticon — 自主红队攻击链智能体](#2-bittersecuritydecepticon--自主红队攻击链智能体)
   - [3. commaai/openpilot — 视觉优先的辅助驾驶系统](#3-commaaiopenpilot--视觉优先的辅助驾驶系统)
@@ -22,7 +23,7 @@
   - [6. deepseek-ai/3FS — AI 训练/推理分布式文件系统](#6-deepseek-ai3fs--为-ai-训练推理重造的分布式文件系统)
   - [7. Leonxlnx/cinetic — 让编码智能体拍发布短片](#7-leonxlnxcinetic--让编码智能体拍发布短片)
   - [8. google-gemini/gemini-skills — 给智能体补 API 知识](#8-google-geminigemini-skills--给智能体补上自家-api-的知识)
-  - [附录 · 本周趋势点评](#本周趋势点评)
+  - [本周趋势点评](#本周趋势点评)
 
 ## 🔥 本周热点仓库
 
