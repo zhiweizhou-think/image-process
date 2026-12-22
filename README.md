@@ -5,8 +5,15 @@
 ## 目录
 
 - [🔥 本周热点仓库](#-本周热点仓库)
+  - [1. commaai/openpilot — 视觉感知 + 传感融合](#1-commaaiopenpilot)
+  - [2. ultralytics/ultralytics — 检测/分割/跟踪 + TensorRT](#2-ultralyticsultralytics)
+  - [3. dusty-nv/jetson-inference — Jetson 端 TensorRT 部署](#3-dusty-nvjetson-inference)
 - [🧪 易复现仓库](#-易复现仓库)
+  - [1. fast-openISP — ISP/3A 全链路](#1-qiujueqinfast-openisp)
+  - [2. anomalib — 工业异常检测](#2-open-edge-platformanomalib)
+  - [3. Zero-DCE — 低照度增强](#3-li-chongyizero-dce)
 - [📈 本周趋势点评](#-本周趋势点评)
+- [附录：综合周榜（8 条）](#github-本周热点开源仓库2026-12-22-更新)
 
 ## 🔥 本周热点仓库
 
