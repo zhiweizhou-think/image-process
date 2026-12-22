@@ -13,7 +13,16 @@
   - [2. anomalib — 工业异常检测](#2-open-edge-platformanomalib)
   - [3. Zero-DCE — 低照度增强](#3-li-chongyizero-dce)
 - [📈 本周趋势点评](#-本周趋势点评)
-- [附录：综合周榜（8 条）](#github-本周热点开源仓库2026-12-22-更新)
+- [附录：综合周榜（2026-12-22，8 条）](#github-本周热点开源仓库2026-12-22-更新)
+  - [1. Ray-lea/Argus — Rust 重写的 Windows 任务管理器](#1-ray-leaargus--rust-重写的-windows-任务管理器)
+  - [2. BitterSecurity/Decepticon — 自主红队攻击链智能体](#2-bittersecuritydecepticon--自主红队攻击链智能体)
+  - [3. commaai/openpilot — 视觉优先的辅助驾驶系统](#3-commaaiopenpilot--视觉优先的辅助驾驶系统)
+  - [4. magnitudedev/magnitude — GPU/内存/SSD 三层跑](#4-magnitudedevmagnitude--把大模型拆到-gpu内存ssd-三层跑)
+  - [5. jesdga95/basalt — 只认 Blackwell 的本地推理引擎](#5-jesdga95basalt--只认-blackwell-的本地推理引擎)
+  - [6. deepseek-ai/3FS — AI 训练/推理分布式文件系统](#6-deepseek-ai3fs--为-ai-训练推理重造的分布式文件系统)
+  - [7. Leonxlnx/cinetic — 让编码智能体拍发布短片](#7-leonxlnxcinetic--让编码智能体拍发布短片)
+  - [8. google-gemini/gemini-skills — 给智能体补 API 知识](#8-google-geminigemini-skills--给智能体补上自家-api-的知识)
+  - [附录 · 本周趋势点评](#本周趋势点评)
 
 ## 🔥 本周热点仓库
 
