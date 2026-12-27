@@ -1,3 +1,41 @@
+# 视觉开源仓库周报（2026-12-28）
+
+> 选题口径：优先匹配 ISP/3A、降噪、HDR、低照度、色彩还原、传感融合、算法芯片协同、激光雷达点云、信号处理、标定、FPGA 视觉、2D 定位分割测量、工业视觉、目标检测跟踪异常识别、Jetson/TensorRT 部署等企业招聘赛道，已排除纯大模型对话项目。数据取自本周 GitHub Trending 周榜（总榜 / Python / C++ / TypeScript）。
+
+## 目录
+
+- [🔥 本周热点仓库](#-本周热点仓库)
+- [🧪 易复现仓库](#-易复现仓库)
+- [📈 本周趋势点评](#-本周趋势点评)
+
+## 🔥 本周热点仓库
+
+### 1. [google/GNM](https://github.com/google/GNM)
+以参数化网格（统计形状/表情基）描述人体与头部几何、并配套关键点与重建感知栈的开源生态，模型参数由图像回归得到后可直接驱动网格，训练与可微渲染依赖 GPU（CUDA），首发 GNM Head 即可用单张或多视角图像重建并驱动人头，对口 3D 视觉、姿态估计与算法芯片协同（10,566 star，本周 Python 榜 +7,764）。
+
+### 2. [hacksider/Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam)
+先用 InsightFace 做人脸检测与 106 点对齐、再由 inswapper_128 在潜空间完成换脸、可选 GFPGAN/CodeFormer 做清晰度还原，执行后端可选 CPU、NVIDIA CUDA、Apple CoreML 与 Windows DirectML，单张照片即可在摄像头视频流上实时替换人脸，对口目标检测跟踪与端侧实时推理部署（102,642 star，本周 +2,782）。
+
+### 3. [immich-app/immich](https://github.com/immich-app/immich)
+独立 ML 容器对入库照片跑人脸检测、人脸 embedding 聚类与 CLIP 语义向量，写入 PostgreSQL 向量索引支撑"人脸/物体/自然语言"三路检索，部署在 x86 主机或 NAS 的 Docker 上（默认纯 CPU，可挂 NVIDIA CUDA / AMD ROCm），十万级相册可秒级命中，是"检测识别 + 边缘部署"最典型的工程样板（124,475 star，本周 TypeScript 榜 +2,331，连续两周在榜）。
+
+## 🧪 易复现仓库
+
+### 1. [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract)
+LSTM 文本行识别加连通域版面分析的传统 OCR 引擎，`apt install tesseract-ocr`（或 Windows 安装包）后 `tesseract img.png -` 一条命令即输出文本、词级框坐标与置信度，纯 CPU、无 Python 依赖，适合做 2D 定位、字符尺寸测量与产线读码的基线对照（78,128 star，本周 C++ 榜 +154）。
+
+### 2. [RapidAI/RapidOCR](https://github.com/RapidAI/RapidOCR)
+把 PP-OCR 的检测（DBNet）、方向分类与识别（CRNN/SVTR）模型转成 ONNX，用 onnxruntime 在 CPU 上推理，`pip install rapidocr onnxruntime` 后一行 API 返回四点文本框与置信度，普通笔记本即可跑文档、仪表读数与铭牌识别，对口 2D 定位分割测量与工业视觉读码。
+
+### 3. [opencv/opencv_zoo](https://github.com/opencv/opencv_zoo)
+OpenCV 官方模型库，把检测（YOLOX/YOLO 系）、人像分割、人脸检测、文本检测等封装成各自目录下的 `demo.py`，首次运行自动下载 ONNX 权重并用 `cv2.dnn` 推理，CPU 即可出可视化结果，是理解"训练框架 → ONNX → OpenCV DNN → 边缘板卡"整条链路最省事的样例集。
+
+## 📈 本周趋势点评
+
+本周视觉热度的重心从"通用感知模型"转向"人体与人脸"：参数化人体/头部模型开始以"模型 + 感知栈"打包开源，换脸与相册检索这类消费级应用继续贡献最大的周增星。落地侧的关键词是端侧实时性——CPU/CoreML 就能跑的实时换脸、NAS 上的向量检索，说明视觉能力正被压进低功耗设备默认具备的范畴。招聘对口方向上，ISP/3A、HDR、LiDAR 点云、标定与 FPGA 视觉本周没有高热度新仓库，仍以厂商 SDK 与 OpenCV/PCL/Kalibr 等成熟工具链为主，最好复现的入口依旧是 OCR 与 OpenCV DNN 这类轻依赖工具。
+
+---
+
 # 视觉开源仓库周榜（2026-12-22）
 
 > 口径：本周 GitHub Trending 周榜（总榜 / Python / TypeScript / C++ 榜）中命中视觉方向的仓库；"易复现"另补本周活跃、开箱可跑通的主流视觉库。星标为 GitHub API 实时值。
